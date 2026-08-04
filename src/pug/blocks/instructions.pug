@@ -1,11 +1,10 @@
 -
   var instructions = [
-    { title: 'ЖКХ', text: 'Как платить за квартиру меньше', icon: 'img/icon-jkh.svg', href: '/instructions/jkh/' },
-    { title: 'Доступное жильё', text: 'Как встать в очередь на жильё', icon: 'img/icon-housing.svg', href: '/instructions/housing/' },
-    { title: 'Трудовое право', text: 'Как защитить свои права на работе', icon: 'img/icon-labour.svg', href: '/instructions/labour/' },
-    { title: 'Пенсионерам', text: 'Какие льготы положены пенсионерам', icon: 'img/icon-pension.svg', href: '/instructions/pension/' },
-    { title: 'Участникам СВО', text: 'Выплаты и льготы бойцам и их семьям', icon: 'img/icon-svo.svg', href: '/instructions/svo/' },
-    { title: 'Здравоохранение', text: 'Как получить помощь по полису ОМС', icon: 'img/icon-health.svg', href: '/instructions/health/' },
+    { title: 'ЖКХ', text: 'Инструкции для отстаивания прав собственников жилья', icon: 'icon-jkh.png', href: '/instructions/jkh/' },
+    { title: 'Доступное жильё', text: 'Расселение из аварийного жилья, выкуп, жильё сиротам, неустойки', icon: 'icon-housing.png', href: '/instructions/housing/' },
+    { title: 'Трудовые права', text: 'Поможем сохранить работу и зарплату, заключить соцконтракт', icon: 'icon-labour.png', href: '/instructions/labour/' },
+    { title: 'Пенсионерам', text: 'Проверить пенсию, найти потерянный стаж, оформить досрочную пенсию', icon: 'icon-pension.png', href: '/instructions/pension/' },
+    { title: 'Участникам СВО', text: 'Получить выплаты за ранения, оформить льготы и статусы', icon: 'icon-house.png', href: '/instructions/svo/' },
   ];
 
 section.instructions
@@ -13,14 +12,14 @@ section.instructions
     .section-head
       h2.section-head__title Инструкции от Центра защиты прав граждан
       .section-head__nav
-        button.slider-button.slider-button--prev(type="button" aria-label="Назад" data-instructions-prev)
-        button.slider-button.slider-button--next(type="button" aria-label="Вперёд" data-instructions-next)
-    .swiper.instructions__slider(data-instructions-slider)
+        button.slider-button.slider-button--prev(type="button" aria-label="Назад" data-slider-prev="instructions")
+        button.slider-button.slider-button--next(type="button" aria-label="Вперёд" data-slider-next="instructions")
+    .swiper.instructions__slider(data-slider="instructions")
       .swiper-wrapper
         each item in instructions
           .swiper-slide
             a.instruction-card(href=item.href)
-              img.instruction-card__icon(src=item.icon alt="" width="48" height="48" loading="lazy")
+              img.instruction-card__icon(src=`img/${item.icon}` alt="" width="60" height="34" loading="lazy")
               h3.instruction-card__title= item.title
               p.instruction-card__text= item.text
-      .swiper-pagination.instructions__pagination(data-instructions-pagination)
+    .swiper-pagination.instructions__pagination(data-slider-pagination="instructions")

@@ -1,24 +1,26 @@
 @use '../base/variables' as *;
+@use '../base/mixins' as *;
 
 .instructions {
-  background-color: $color-bg-grey;
+  background-color: #f2efed;
+  padding-top: 88px;
+  padding-bottom: 72px;
 
   &__slider {
-    padding-bottom: 36px;
+    overflow: visible;
   }
 
   &__pagination {
     display: flex;
     justify-content: center;
-    gap: 8px;
+    margin-top: 40px;
+    gap: 12px;
 
     .swiper-pagination-bullet {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: $color-border;
+      width: 10px;
+      height: 10px;
+      background-color: #d5d0cb;
       opacity: 1;
-      cursor: pointer;
     }
 
     .swiper-pagination-bullet-active {
@@ -29,25 +31,28 @@
 
 .instruction-card {
   display: flex;
-  flex-direction: column;
   height: 100%;
-  padding: 20px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 28px 24px 32px;
   border-radius: $radius-md;
   background-color: $color-white;
   gap: 12px;
-  transition: box-shadow 0.2s ease;
 
-  &:hover {
-    box-shadow: 0 8px 24px rgb(0 0 0 / 8%);
+  &__icon {
+    width: auto;
+    height: 56px;
+    margin-bottom: 12px;
   }
 
   &__title {
-    font-size: 18px;
-    font-weight: 600;
+    font-size: 22px;
+    font-weight: 700;
   }
 
   &__text {
     color: $color-text-muted;
-    font-size: 14px;
+    font-size: 16px;
+    line-height: 1.4;
   }
 }

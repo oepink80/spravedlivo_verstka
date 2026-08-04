@@ -1,9 +1,37 @@
 -
   var victories = [
-    { tag: 'ЖКХ', date: '12 марта 2026', region: 'Центр в Саратове', title: 'Более 20 000 рублей вернули семье из Саратова: перерасчёт за ошибку в квитанции', image: 'img/victory-1.jpg', href: '/victories/1/' },
-    { tag: 'Труд', date: '5 марта 2026', region: 'Центр в Мордовии', title: 'Вернули зарплату: сотрудникам предприятия выплатили 800 тысяч рублей долга', image: 'img/victory-2.jpg', href: '/victories/2/' },
-    { tag: 'Пенсии', date: '28 февраля 2026', region: 'Центр в Перми', title: 'Пенсионерка добилась перерасчёта пенсии за советский стаж', image: 'img/victory-3.jpg', href: '/victories/3/' },
-    { tag: 'ЖКХ', date: '20 февраля 2026', region: 'Центр в Казани', title: 'Жильцы добились ремонта кровли за счёт управляющей компании', image: 'img/victory-4.jpg', href: '/victories/4/' },
+    {
+      region: 'Орёл',
+      date: 'Пн, 31 марта 2025, 18:17',
+      views: 536,
+      title: 'Более 25 000 рублей выплатил Соцфонд орловской пенсионерке за ошибку в расчетах',
+      text: 'Увеличить пенсию и получить перерасчет за последние три года женщине помог Центр защиты прав граждан.',
+      href: '/victories/1/',
+    },
+    {
+      region: 'Мордовия',
+      date: 'Пн, 31 марта 2025, 18:17',
+      views: 536,
+      title: 'Без крыши над головой. Мордовский сирота наказал местные власти на 45 000 рублей за нерасторопность',
+      text: 'Добиться компенсации молодому человеку помогли специалисты Центра защиты прав граждан.',
+      href: '/victories/2/',
+    },
+    {
+      region: 'Вологда',
+      date: 'Пн, 31 марта 2025, 18:17',
+      views: 536,
+      title: 'Ни техники, ни денег. Пенсионерка наказала мастера на 61 000 рублей за некачественный ремонт плиты',
+      text: 'Добиться справедливости Галине Коряковской помогли специалисты Центра защиты прав граждан.',
+      href: '/victories/3/',
+    },
+    {
+      region: 'Пермь',
+      date: 'Пн, 31 марта 2025, 18:17',
+      views: 536,
+      title: 'Накопительная часть пенсии наследственная: разбираемся, как их получить',
+      text: 'Увеличить пенсию и получить перерасчет за последние три года женщине помог Центр защиты прав граждан.',
+      href: '/victories/4/',
+    },
   ];
 
 section.victories
@@ -11,20 +39,23 @@ section.victories
     .section-head
       h2.section-head__title Победы наших центров
       .section-head__nav
-        button.slider-button.slider-button--prev(type="button" aria-label="Назад" data-victories-prev)
-        button.slider-button.slider-button--next(type="button" aria-label="Вперёд" data-victories-next)
-    .swiper.victories__slider(data-victories-slider)
+        button.slider-button.slider-button--prev(type="button" aria-label="Назад" data-slider-prev="victories")
+        button.slider-button.slider-button--next(type="button" aria-label="Вперёд" data-slider-next="victories")
+    .swiper.victories__slider(data-slider="victories")
       .swiper-wrapper
         each item in victories
           .swiper-slide
             article.victory-card
               a.victory-card__link(href=item.href)
                 .victory-card__media
-                  img.victory-card__image(src=item.image alt="" width="320" height="180" loading="lazy")
-                  span.victory-card__tag= item.tag
-                .victory-card__body
-                  h3.victory-card__title= item.title
-                  .victory-card__meta
-                    time.victory-card__date= item.date
-                    span.victory-card__region= item.region
-    a.button.button--outline.victories__all(href="/victories/") Все победы
+                  img(src="img/victory.jpg" alt="" width="900" height="600" loading="lazy")
+                  span.victory-card__region= item.region
+                .victory-card__meta
+                  span.victory-card__meta-item
+                    img(src="img/icon-calendar.png" alt="" width="16" height="16")
+                    time= item.date
+                  span.victory-card__meta-item
+                    img(src="img/icon-eye.png" alt="" width="18" height="16")
+                    = item.views
+                h3.victory-card__title= item.title
+                p.victory-card__text= item.text

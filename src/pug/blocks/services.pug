@@ -1,29 +1,31 @@
 -
-  var checkCards = [
-    { title: 'Проверь платежку', text: 'Разберём начисления в вашей квитанции ЖКХ', image: 'img/service-bill.png', href: '/check-bill/' },
-    { title: 'Проверь пенсию', text: 'Проверим, всё ли учтено в вашей пенсии', image: 'img/service-pension.png', href: '/check-pension/' },
+  var services = [
+    { title: 'Проверь платежку', text: 'Пересчитаем платежи за ЖКУ', href: '/check-bill/', img: 'service-bill.png' },
+    { title: 'Проверь пенсию', text: 'Найдем ошибки в расчетах СФР', href: '/check-pension/', img: 'service-pension.png' },
   ];
-  var directionCards = [
-    { title: 'Защита прав бойцов и их семей', text: 'Помощь участникам СВО и их близким', image: 'img/direction-soldiers.png', href: '/svo/' },
-    { title: 'Правовая поддержка людей труда', text: 'Добиваемся выплаты долгов по зарплате', image: 'img/direction-labour.png', href: '/labour/' },
-    { title: 'Взять свой дом под контроль', text: 'Как быть в доме хозяином', image: 'img/direction-house.png', href: '/house/' },
+  var directions = [
+    { title: 'Защита прав бойцов<br>и их семей', text: 'Получение всех<br>мер поддержки', href: '/svo/', img: 'direction-soldiers.png' },
+    { title: 'Правовая поддержка<br>людей труда', text: 'Добьемся<br>выплаты долгов', href: '/labour/', img: 'direction-labour.png' },
+    { title: 'Взять свой дом<br>под контроль', text: 'Как быть в доме<br>хозяевами', href: '/house/', img: 'direction-house.png' },
   ];
 
 section.services
   .container
-    ul.services__check
-      each card in checkCards
-        li.services__check-item
-          a.check-card(href=card.href)
-            .check-card__body
-              h2.check-card__title= card.title
-              p.check-card__text= card.text
-            img.check-card__image(src=card.image alt="" width="160" height="120" loading="lazy")
-    ul.services__directions
-      each card in directionCards
-        li.services__directions-item
-          a.direction-card(href=card.href)
-            .direction-card__body
-              h2.direction-card__title= card.title
-              p.direction-card__text= card.text
-            img.direction-card__image(src=card.image alt="" width="120" height="120" loading="lazy")
+    ul.services__list
+      each item in services
+        li.services__item
+          a.service-card(href=item.href)
+            .service-card__body
+              h2.service-card__title= item.title
+              p.service-card__text= item.text
+              img.service-card__arrow(src="img/icon-arrow.png" alt="" width="26" height="20")
+            img.service-card__image(src=`img/${item.img}` alt="" width="600" height="600" loading="lazy")
+    ul.services__list.services__list--directions
+      each item in directions
+        li.services__item
+          a.service-card.service-card--sm(href=item.href)
+            .service-card__body
+              h2.service-card__title!= item.title
+              p.service-card__text!= item.text
+              img.service-card__arrow(src="img/icon-arrow.png" alt="" width="26" height="20")
+            img.service-card__image(src=`img/${item.img}` alt="" width="500" height="500" loading="lazy")

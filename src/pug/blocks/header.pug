@@ -6,11 +6,11 @@
     { text: 'Контакты', href: '/contacts/' },
   ];
   var mainNav = [
-    { text: 'Восстановление программ', href: '/programs/' },
-    { text: 'Наши Центры', href: '/centers/' },
-    { text: 'Инструкции', href: '/instructions/' },
-    { text: 'Проекты', href: '/projects/' },
-    { text: 'Образцы заявлений', href: '/samples/' },
+    { text: 'Просветительские Программы', href: '/programs/', dropdown: true },
+    { text: 'Наши Победы', href: '/victories/', dropdown: false },
+    { text: 'Инструкции', href: '/instructions/', dropdown: true },
+    { text: 'Проекты', href: '/projects/', dropdown: true },
+    { text: 'Образцы Заявлений', href: '/samples/', dropdown: true },
   ];
 
 .topbar
@@ -36,13 +36,18 @@
 header.header
   .container.header__inner
     a.header__logo(href="/" aria-label="Центр защиты прав граждан")
-      img(src="img/logo.svg" alt="Центр защиты прав граждан" width="180" height="48")
+      img(src="img/logo.png" alt="Центр защиты прав граждан" width="168" height="70")
     nav.header__nav(aria-label="Основное меню")
       ul.header__list
         each link in mainNav
           li.header__item
-            a.header__link(href=link.href)= link.text
+            a.header__link(href=link.href)
+              = link.text
+              if link.dropdown
+                svg.header__chevron(width="12" height="7" aria-hidden="true")
+                  use(href="img/sprite.svg#chevron")
     .header__actions
       button.header__search(type="button" aria-label="Поиск")
+        img(src="img/icon-search.png" alt="" width="26" height="26")
       button.header__burger(type="button" aria-label="Меню" aria-expanded="false")
         span.header__burger-line

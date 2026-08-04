@@ -2,51 +2,82 @@
 @use '../base/mixins' as *;
 
 .footer {
-  padding: 32px 0;
   border-top: 1px solid $color-border;
+  background-color: #fcfcfd;
+  padding: 40px 0;
 
   &__inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: 32px;
 
     @include respond-to('md') {
-      flex-direction: column;
-      align-items: flex-start;
+      flex-wrap: wrap;
+      justify-content: flex-start;
     }
+  }
+
+  &__logo img {
+    width: 168px;
+    height: auto;
   }
 
   &__info {
     display: flex;
     flex-direction: column;
-    color: $color-text-muted;
-    font-size: 13px;
-    gap: 6px;
+    gap: 8px;
   }
 
-  &__link:hover {
-    color: $color-red;
+  &__copy {
+    color: $color-text-muted;
+    font-size: 15px;
+  }
+
+  &__policy {
+    font-size: 15px;
+    text-decoration: underline;
+
+    &:hover {
+      color: $color-red;
+    }
   }
 
   &__socials {
     display: flex;
-    gap: 10px;
+    gap: 12px;
+
+    img {
+      display: block;
+      width: 34px;
+      height: 34px;
+    }
   }
 
-  &__social {
+  &__contacts {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background-color: $color-red;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
   }
 
   &__phone {
-    color: $color-red;
+    display: inline-flex;
+    align-items: center;
     font-size: 20px;
-    font-weight: 700;
+    font-weight: 600;
+    gap: 10px;
+  }
+
+  &__phone-icon {
+    color: $color-red;
+  }
+
+  &__cta {
+    min-height: 36px;
+    padding: 0 20px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
   }
 }

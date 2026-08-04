@@ -1,46 +1,39 @@
 import Swiper from 'swiper';
 import { Navigation, Pagination } from 'swiper/modules';
 
+const configs = {
+  victories: {
+    breakpoints: {
+      768: { slidesPerView: 2.1 },
+      1024: { slidesPerView: 3.2 },
+      1280: { slidesPerView: 3.4 },
+    },
+  },
+  instructions: {
+    breakpoints: {
+      768: { slidesPerView: 3.2 },
+      1024: { slidesPerView: 4.2 },
+      1280: { slidesPerView: 4.4 },
+    },
+  },
+};
+
 export function initSliders() {
-  const victories = document.querySelector('[data-victories-slider]');
+  document.querySelectorAll('[data-slider]').forEach((el) => {
+    const name = el.dataset.slider;
+    const config = configs[name] || {};
+    const pagination = document.querySelector(`[data-slider-pagination="${name}"]`);
 
-  if (victories) {
-    new Swiper(victories, {
-      modules: [Navigation],
-      slidesPerView: 1.1,
-      spaceBetween: 20,
-      navigation: {
-        prevEl: '[data-victories-prev]',
-        nextEl: '[data-victories-next]',
-      },
-      breakpoints: {
-        768: { slidesPerView: 2 },
-        1024: { slidesPerView: 3 },
-        1280: { slidesPerView: 4 },
-      },
-    });
-  }
-
-  const instructions = document.querySelector('[data-instructions-slider]');
-
-  if (instructions) {
-    new Swiper(instructions, {
+    new Swiper(el, {
       modules: [Navigation, Pagination],
       slidesPerView: 1.1,
-      spaceBetween: 20,
+      spaceBetween: 24,
       navigation: {
-        prevEl: '[data-instructions-prev]',
-        nextEl: '[data-instructions-next]',
+        prevEl: `[data-slider-prev="${name}"]`,
+        nextEl: `[data-slider-next="${name}"]`,
       },
-      pagination: {
-        el: '[data-instructions-pagination]',
-        clickable: true,
-      },
-      breakpoints: {
-        768: { slidesPerView: 3 },
-        1024: { slidesPerView: 4 },
-        1280: { slidesPerView: 5 },
-      },
+      pagination: pagination ? { el: pagination, clickable: true } : false,
+      ...config,
     });
-  }
+  });
 }

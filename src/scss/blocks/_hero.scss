@@ -2,50 +2,65 @@
 @use '../base/mixins' as *;
 
 .hero {
-  &__inner {
-    display: grid;
-    align-items: center;
-    padding: 40px;
-    border-radius: $radius-lg;
-    background: linear-gradient(90deg, $color-red-dark 0%, $color-red 100%);
-    color: $color-white;
-    gap: 24px;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  background: linear-gradient(180deg, #f5f8fe 0%, #fbf6f7 100%);
+  padding-top: 88px;
+  padding-bottom: 64px;
 
-    @include respond-to('md') {
-      padding: 24px;
-      grid-template-columns: 1fr;
-    }
+  &__banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 310px;
+    padding: 56px 60px;
+    border-radius: $radius-lg;
+    background: linear-gradient(90deg, #a61c1f 0%, #b41f22 45%, #e26a1a 78%, #fbb316 100%);
+    color: $color-white;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
   }
 
   &__title {
-    margin-bottom: 16px;
-    font-size: 44px;
+    font-size: 48px;
     font-weight: 700;
-    line-height: 1.15;
-
-    @include respond-to('md') {
-      font-size: 32px;
-    }
-
-    @include respond-to('sm') {
-      font-size: 26px;
-    }
+    line-height: 1.18;
   }
 
   &__text {
-    max-width: 520px;
-    margin-bottom: 28px;
-    font-size: 17px;
-    opacity: 0.9;
-  }
-
-  &__media {
-    justify-self: end;
+    margin-top: 24px;
+    font-size: 20px;
+    line-height: 1.5;
   }
 
   &__image {
-    width: 100%;
-    max-width: 480px;
+    position: absolute;
+    right: 8%;
+    bottom: 0;
+    width: auto;
+    height: 118%;
+    object-fit: contain;
+  }
+
+  @include respond-to('md') {
+    padding-top: 40px;
+
+    &__banner {
+      padding: 32px;
+    }
+
+    &__title {
+      font-size: 32px;
+    }
+
+    &__text {
+      font-size: 16px;
+    }
+
+    &__image {
+      display: none;
+    }
   }
 }

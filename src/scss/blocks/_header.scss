@@ -70,19 +70,24 @@
 }
 
 .header {
-  border-bottom: 1px solid $color-border;
+  border-bottom: 2px solid $color-red;
 
   &__inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 72px;
+    min-height: 104px;
     gap: 24px;
+  }
+
+  &__logo img {
+    width: 168px;
+    height: auto;
   }
 
   &__list {
     display: flex;
-    gap: 28px;
+    gap: 36px;
 
     @include respond-to('md') {
       display: none;
@@ -90,11 +95,19 @@
   }
 
   &__link {
+    display: inline-flex;
+    align-items: center;
+    font-size: 17px;
     font-weight: 500;
+    gap: 8px;
 
     &:hover {
       color: $color-red;
     }
+  }
+
+  &__chevron {
+    color: $color-red;
   }
 
   &__actions {
@@ -104,9 +117,9 @@
   }
 
   &__search {
-    width: 24px;
-    height: 24px;
-    background: url('../img/icon-search.svg') no-repeat center / contain;
+    display: flex;
+    width: 26px;
+    height: 26px;
   }
 
   &__burger {

@@ -2,56 +2,85 @@
 @use '../base/mixins' as *;
 
 .samples {
-  background-color: $color-bg-grey;
+  padding-top: 88px;
+  padding-bottom: 88px;
 
   &__title {
-    margin-bottom: 12px;
+    font-size: 32px;
+    font-weight: 700;
   }
 
   &__lead {
-    margin-bottom: 28px;
-    color: $color-text-muted;
+    margin-top: 16px;
+    font-size: 18px;
   }
 
   &__list {
     display: grid;
-    gap: 20px;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 48px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
 
     @include respond-to('md') {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(2, 1fr);
     }
 
     @include respond-to('sm') {
       grid-template-columns: 1fr;
     }
   }
+}
 
-  &__group {
-    padding: 20px;
-    border-radius: $radius-md;
-    background-color: $color-white;
+.sample-card {
+  height: 100%;
+  padding: 28px 32px 32px;
+  border-radius: $radius-md;
+  background-color: #f8f8f9;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
   }
 
-  &__group-title {
-    margin-bottom: 12px;
-    color: $color-red;
-    font-size: 18px;
-    font-weight: 600;
+  &__icon {
+    width: 26px;
+    height: auto;
+  }
+
+  &__title {
+    font-size: 24px;
+    font-weight: 700;
   }
 
   &__links {
     display: flex;
+    margin-top: 20px;
     flex-direction: column;
-    gap: 8px;
-  }
+    gap: 10px;
 
-  &__link {
-    color: $color-text-muted;
-    font-size: 14px;
+    li {
+      position: relative;
+      padding-left: 20px;
 
-    &:hover {
-      color: $color-red;
+      &::before {
+        position: absolute;
+        top: 10px;
+        left: 4px;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background-color: $color-text;
+        content: '';
+      }
+    }
+
+    a {
+      text-decoration: underline;
+
+      &:hover {
+        color: $color-red;
+      }
     }
   }
 }
