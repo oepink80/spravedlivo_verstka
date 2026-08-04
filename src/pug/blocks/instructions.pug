@@ -1,0 +1,25 @@
+-
+  var instructions = [
+    { title: 'ЖКХ', text: 'Инструкции для отстаивания прав собственников жилья', icon: 'icon-jkh.png', href: '/instructions/jkh/' },
+    { title: 'Доступное жильё', text: 'Расселение из аварийного жилья, выкуп, жильё сиротам, неустойки', icon: 'icon-housing.png', href: '/instructions/housing/' },
+    { title: 'Трудовые права', text: 'Поможем сохранить работу и зарплату, заключить соцконтракт', icon: 'icon-labour.png', href: '/instructions/labour/' },
+    { title: 'Пенсионерам', text: 'Проверить пенсию, найти потерянный стаж, оформить досрочную пенсию', icon: 'icon-pension.png', href: '/instructions/pension/' },
+    { title: 'Участникам СВО', text: 'Получить выплаты за ранения, оформить льготы и статусы', icon: 'icon-house.png', href: '/instructions/svo/' },
+  ];
+
+section.instructions
+  .container
+    .section-head
+      h2.section-head__title Инструкции от Центра защиты прав граждан
+      .section-head__nav
+        button.slider-button.slider-button--prev(type="button" aria-label="Назад" data-slider-prev="instructions")
+        button.slider-button.slider-button--next(type="button" aria-label="Вперёд" data-slider-next="instructions")
+    .swiper.instructions__slider(data-slider="instructions")
+      .swiper-wrapper
+        each item in instructions
+          .swiper-slide
+            a.instruction-card(href=item.href)
+              img.instruction-card__icon(src=`img/${item.icon}` alt="" width="60" height="34" loading="lazy")
+              h3.instruction-card__title= item.title
+              p.instruction-card__text= item.text
+    .swiper-pagination.instructions__pagination(data-slider-pagination="instructions")

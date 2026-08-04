@@ -1,0 +1,86 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.samples {
+  padding-top: 88px;
+  padding-bottom: 88px;
+
+  &__title {
+    font-size: 32px;
+    font-weight: 700;
+  }
+
+  &__lead {
+    margin-top: 16px;
+    font-size: 18px;
+  }
+
+  &__list {
+    display: grid;
+    margin-top: 48px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+
+    @include respond-to('md') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to('sm') {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.sample-card {
+  height: 100%;
+  padding: 28px 32px 32px;
+  border-radius: $radius-md;
+  background-color: #f8f8f9;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  &__icon {
+    width: 26px;
+    height: auto;
+  }
+
+  &__title {
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  &__links {
+    display: flex;
+    margin-top: 20px;
+    flex-direction: column;
+    gap: 10px;
+
+    li {
+      position: relative;
+      padding-left: 20px;
+
+      &::before {
+        position: absolute;
+        top: 10px;
+        left: 4px;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background-color: $color-text;
+        content: '';
+      }
+    }
+
+    a {
+      text-decoration: underline;
+
+      &:hover {
+        color: $color-red;
+      }
+    }
+  }
+}

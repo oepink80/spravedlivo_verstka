@@ -1,0 +1,99 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.services {
+  background: linear-gradient(180deg, #fbf6f7 0%, #fdf1f0 100%);
+  padding-top: 24px;
+  padding-bottom: 96px;
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+
+    &--directions {
+      margin-top: 32px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @include respond-to('md') {
+      grid-template-columns: 1fr;
+
+      &--directions {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+}
+
+.service-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 200px;
+  padding: 32px 36px;
+  border-radius: $radius-md;
+  background-color: $color-white;
+  gap: 16px;
+
+  &--sm {
+    min-height: 232px;
+    padding: 28px;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  &__title {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.15;
+
+    .service-card--sm & {
+      font-size: 26px;
+    }
+  }
+
+  &__text {
+    color: $color-text;
+    font-size: 17px;
+  }
+
+  &__arrow {
+    width: 26px;
+    height: auto;
+    margin-top: 8px;
+    transition: transform 0.2s ease;
+  }
+
+  &__image {
+    width: auto;
+    max-width: 45%;
+    max-height: 172px;
+    object-fit: contain;
+
+    .service-card--sm & {
+      max-width: 150px;
+      max-height: 140px;
+      align-self: flex-start;
+      margin-top: 12px;
+    }
+  }
+
+  &:hover &__arrow {
+    transform: translateX(6px);
+  }
+
+  @include respond-to('sm') {
+    padding: 24px;
+
+    &__title {
+      font-size: 22px;
+    }
+  }
+}

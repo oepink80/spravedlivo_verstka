@@ -1,0 +1,31 @@
+-
+  var services = [
+    { title: 'Проверь платежку', text: 'Пересчитаем платежи за ЖКУ', href: '/check-bill/', img: 'service-bill.png' },
+    { title: 'Проверь пенсию', text: 'Найдем ошибки в расчетах СФР', href: '/check-pension/', img: 'service-pension.png' },
+  ];
+  var directions = [
+    { title: 'Защита прав бойцов<br>и их семей', text: 'Получение всех<br>мер поддержки', href: '/svo/', img: 'direction-soldiers.png' },
+    { title: 'Правовая поддержка<br>людей труда', text: 'Добьемся<br>выплаты долгов', href: '/labour/', img: 'direction-labour.png' },
+    { title: 'Взять свой дом<br>под контроль', text: 'Как быть в доме<br>хозяевами', href: '/house/', img: 'direction-house.png' },
+  ];
+
+section.services
+  .container
+    ul.services__list
+      each item in services
+        li.services__item
+          a.service-card(href=item.href)
+            .service-card__body
+              h2.service-card__title= item.title
+              p.service-card__text= item.text
+              img.service-card__arrow(src="img/icon-arrow.png" alt="" width="26" height="20")
+            img.service-card__image(src=`img/${item.img}` alt="" width="600" height="600" loading="lazy")
+    ul.services__list.services__list--directions
+      each item in directions
+        li.services__item
+          a.service-card.service-card--sm(href=item.href)
+            .service-card__body
+              h2.service-card__title!= item.title
+              p.service-card__text!= item.text
+              img.service-card__arrow(src="img/icon-arrow.png" alt="" width="26" height="20")
+            img.service-card__image(src=`img/${item.img}` alt="" width="500" height="500" loading="lazy")

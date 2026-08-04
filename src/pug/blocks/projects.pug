@@ -1,0 +1,18 @@
+-
+  var projects = [
+    { title: 'Радио', img: 'project-radio.png', href: '/projects/radio/' },
+    { title: 'Газета', img: 'project-newspaper.png', href: '/projects/newspaper/' },
+    { title: 'YouTube-канал', img: 'project-youtube.png', href: '/projects/youtube/' },
+  ];
+
+section.projects
+  .container
+    h2.projects__title Наши проекты
+    ul.projects__list
+      each item in projects
+        li.projects__item
+          a.project-card(href=item.href)
+            .project-card__head
+              span.project-card__title= item.title
+              img.project-card__arrow(src="img/icon-arrow.png" alt="" width="26" height="20")
+            img.project-card__logo(src=`img/${item.img}` alt=item.title width="600" height="235" loading="lazy")

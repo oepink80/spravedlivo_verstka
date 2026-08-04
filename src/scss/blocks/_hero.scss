@@ -1,0 +1,66 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.hero {
+  background: linear-gradient(180deg, #f5f8fe 0%, #fbf6f7 100%);
+  padding-top: 88px;
+  padding-bottom: 64px;
+
+  &__banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 310px;
+    padding: 56px 60px;
+    border-radius: $radius-lg;
+    background: linear-gradient(90deg, #a61c1f 0%, #b41f22 45%, #e26a1a 78%, #fbb316 100%);
+    color: $color-white;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+  }
+
+  &__title {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.18;
+  }
+
+  &__text {
+    margin-top: 24px;
+    font-size: 20px;
+    line-height: 1.5;
+  }
+
+  &__image {
+    position: absolute;
+    right: 8%;
+    bottom: 0;
+    width: auto;
+    height: 118%;
+    object-fit: contain;
+  }
+
+  @include respond-to('md') {
+    padding-top: 40px;
+
+    &__banner {
+      padding: 32px;
+    }
+
+    &__title {
+      font-size: 32px;
+    }
+
+    &__text {
+      font-size: 16px;
+    }
+
+    &__image {
+      display: none;
+    }
+  }
+}

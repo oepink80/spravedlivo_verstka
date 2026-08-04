@@ -1,0 +1,53 @@
+-
+  var topLinks = [
+    { text: 'Главная', href: '/' },
+    { text: 'О нас', href: '/about/' },
+    { text: 'Карта сайта', href: '/sitemap/' },
+    { text: 'Контакты', href: '/contacts/' },
+  ];
+  var mainNav = [
+    { text: 'Просветительские Программы', href: '/programs/', dropdown: true },
+    { text: 'Наши Победы', href: '/victories/', dropdown: false },
+    { text: 'Инструкции', href: '/instructions/', dropdown: true },
+    { text: 'Проекты', href: '/projects/', dropdown: true },
+    { text: 'Образцы Заявлений', href: '/samples/', dropdown: true },
+  ];
+
+.topbar
+  .container.topbar__inner
+    nav.topbar__nav(aria-label="Служебное меню")
+      each link in topLinks
+        a.topbar__link(href=link.href)= link.text
+      button.topbar__link.topbar__dropdown(type="button" aria-expanded="false")
+        | Найти ближайший центр
+        svg.topbar__chevron(width="12" height="7" aria-hidden="true")
+          use(href="img/sprite.svg#chevron")
+    .topbar__aside
+      button.topbar__city(type="button")
+        svg.topbar__icon(width="16" height="16" aria-hidden="true")
+          use(href="img/sprite.svg#pin")
+        | Москва
+      a.topbar__phone(href="tel:88007555577")
+        svg.topbar__icon(width="16" height="16" aria-hidden="true")
+          use(href="img/sprite.svg#phone")
+        | 8 800 755 55 77
+      a.button.button--outline-red.topbar__cta(href="/consultation/") Заявка на консультацию
+
+header.header
+  .container.header__inner
+    a.header__logo(href="/" aria-label="Центр защиты прав граждан")
+      img(src="img/logo.png" alt="Центр защиты прав граждан" width="168" height="70")
+    nav.header__nav(aria-label="Основное меню")
+      ul.header__list
+        each link in mainNav
+          li.header__item
+            a.header__link(href=link.href)
+              = link.text
+              if link.dropdown
+                svg.header__chevron(width="12" height="7" aria-hidden="true")
+                  use(href="img/sprite.svg#chevron")
+    .header__actions
+      button.header__search(type="button" aria-label="Поиск")
+        img(src="img/icon-search.png" alt="" width="26" height="26")
+      button.header__burger(type="button" aria-label="Меню" aria-expanded="false")
+        span.header__burger-line

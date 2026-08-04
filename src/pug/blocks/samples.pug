@@ -1,0 +1,49 @@
+-
+  var sampleGroups = [
+    {
+      title: 'ТКО',
+      icon: 'icon-tko.png',
+      links: ['Снизить тариф', 'Высокий тариф ТКО', 'Высокий норматив ТКО', 'Контейнер далеко от дома', 'Редко вывозят мусор'],
+    },
+    {
+      title: 'Платёжки',
+      icon: 'icon-bills.png',
+      links: ['Запрос паспорта МКД', 'Лишняя строчка в квитанции', 'Проверка тарифов', 'Проверка повышения тарифа', 'Запрос данных УКУТ'],
+    },
+    {
+      title: 'Квартира',
+      icon: 'icon-flat.png',
+      links: ['Неисправность вентиляции', 'Перерасчеты за воду', 'Лишний жилец в квартире', 'Обслуживание счетчиков', 'Остальное…'],
+    },
+    {
+      title: 'Подъезд',
+      icon: 'icon-entrance.png',
+      links: ['Отсутствие уборки', 'Насекомые, грызуны', 'Неисправности лестниц', 'Содержание подвала', 'Остальное…'],
+    },
+    {
+      title: 'Дом',
+      icon: 'icon-house.png',
+      links: ['Признать дом аварийным', 'Загрязнения на фасаде', 'Межпанельные стыки', 'Неисправности фундамента', 'Остальное…'],
+    },
+    {
+      title: 'Город',
+      icon: 'icon-city.png',
+      links: ['Плохие дороги', 'Не работает светофор', 'Отказали в госпитализации'],
+    },
+  ];
+
+section.samples
+  .container
+    h2.samples__title Образцы заявлений
+    p.samples__lead Здесь вы сможете найти и скачать готовые образцы заявлений для подачи в необходимые органы
+    ul.samples__list
+      each group in sampleGroups
+        li.samples__item
+          .sample-card
+            .sample-card__head
+              img.sample-card__icon(src=`img/${group.icon}` alt="" width="24" height="24" loading="lazy")
+              h3.sample-card__title= group.title
+            ul.sample-card__links
+              each link in group.links
+                li
+                  a(href="/samples/")= link

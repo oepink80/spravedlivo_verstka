@@ -1,0 +1,58 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.instructions {
+  background-color: #f2efed;
+  padding-top: 88px;
+  padding-bottom: 72px;
+
+  &__slider {
+    overflow: visible;
+  }
+
+  &__pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+    gap: 12px;
+
+    .swiper-pagination-bullet {
+      width: 10px;
+      height: 10px;
+      background-color: #d5d0cb;
+      opacity: 1;
+    }
+
+    .swiper-pagination-bullet-active {
+      background-color: $color-red;
+    }
+  }
+}
+
+.instruction-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 28px 24px 32px;
+  border-radius: $radius-md;
+  background-color: $color-white;
+  gap: 12px;
+
+  &__icon {
+    width: auto;
+    height: 56px;
+    margin-bottom: 12px;
+  }
+
+  &__title {
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  &__text {
+    color: $color-text-muted;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+}
