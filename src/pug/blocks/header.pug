@@ -2,7 +2,7 @@
   var topLinks = [
     { text: 'Главная', href: '/' },
     { text: 'О нас', href: '/about/' },
-    { text: 'Кураторы', href: '/curators/' },
+    { text: 'Карта сайта', href: '/sitemap/' },
     { text: 'Контакты', href: '/contacts/' },
   ];
   var mainNav = [
@@ -18,12 +18,20 @@
     nav.topbar__nav(aria-label="Служебное меню")
       each link in topLinks
         a.topbar__link(href=link.href)= link.text
+      button.topbar__link.topbar__dropdown(type="button" aria-expanded="false")
+        | Найти ближайший центр
+        svg.topbar__chevron(width="12" height="7" aria-hidden="true")
+          use(href="img/sprite.svg#chevron")
     .topbar__aside
       button.topbar__city(type="button")
-        span.topbar__city-icon
+        svg.topbar__icon(width="16" height="16" aria-hidden="true")
+          use(href="img/sprite.svg#pin")
         | Москва
-      a.topbar__phone(href="tel:88007225577") 8 (800) 722-55-77
-      a.topbar__mail(href="mailto:info@spravedlivo.center") info@spravedlivo.center
+      a.topbar__phone(href="tel:88007555577")
+        svg.topbar__icon(width="16" height="16" aria-hidden="true")
+          use(href="img/sprite.svg#phone")
+        | 8 800 755 55 77
+      a.button.button--outline-red.topbar__cta(href="/consultation/") Заявка на консультацию
 
 header.header
   .container.header__inner

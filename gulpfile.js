@@ -66,7 +66,7 @@ export const icons = () =>
     .pipe(
       svgSprite({
         mode: { symbol: { sprite: '../sprite.svg' } },
-        shape: { transform: [{ svgo: { plugins: [{ name: 'removeAttrs', params: { attrs: '(fill|stroke)' } }] } }] },
+        shape: { id: { generator: '%s' } },
       })
     )
     .pipe(dest(paths.icons.dest));

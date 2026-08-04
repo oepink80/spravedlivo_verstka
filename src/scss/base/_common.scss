@@ -76,6 +76,17 @@ body {
     }
   }
 
+  &--outline-red {
+    border: 1px solid $color-red;
+    background-color: transparent;
+    color: $color-red;
+
+    &:hover {
+      background-color: $color-red;
+      color: $color-white;
+    }
+  }
+
   &--outline {
     border: 1px solid $color-border;
     background-color: transparent;

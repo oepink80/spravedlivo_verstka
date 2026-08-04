@@ -1,13 +1,13 @@
-// Цвета уточняются по макету, значения ниже сняты со скриншота главной
-$color-red: #d0021b;
-$color-red-dark: #a30015;
-$color-text: #1c1c1c;
+// Цвета сняты из PDF-экспорта макета
+$color-red: #a61c1f;
+$color-red-dark: #8a1619;
+$color-text: #1d1d1b;
 $color-text-muted: #6b6b6b;
 $color-white: #fff;
 $color-bg: #fff;
 $color-bg-soft: #fdf3f4;
 $color-bg-grey: #f5f5f7;
-$color-border: #e6e6ea;
+$color-border: #e3e3e3;
 $color-dark: #2b2b33;
 $font-base:
   'Golos Text',
@@ -19,7 +19,7 @@ $font-base:
 $radius-sm: 8px;
 $radius-md: 16px;
 $radius-lg: 24px;
-$container-width: 1280px;
+$container-width: 1312px;
 $container-padding: 20px;
 $breakpoints: (
   'xl': 1440px,

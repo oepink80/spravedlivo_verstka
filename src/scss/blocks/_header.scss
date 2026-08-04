@@ -3,19 +3,20 @@
 
 .topbar {
   border-bottom: 1px solid $color-border;
-  font-size: 13px;
+  font-size: 14px;
 
   &__inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 40px;
-    gap: 16px;
+    min-height: 50px;
+    gap: 24px;
   }
 
   &__nav {
     display: flex;
-    gap: 20px;
+    align-items: center;
+    gap: 24px;
   }
 
   &__aside {
@@ -24,14 +25,43 @@
     gap: 20px;
   }
 
-  &__link:hover,
-  &__phone:hover,
-  &__mail:hover {
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    color: $color-text;
+    gap: 8px;
+
+    &:hover {
+      color: $color-red;
+    }
+  }
+
+  &__chevron {
+    color: $color-red;
+  }
+
+  &__city,
+  &__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__icon {
     color: $color-red;
   }
 
   &__phone {
     font-weight: 600;
+    white-space: nowrap;
+  }
+
+  &__cta {
+    min-height: 36px;
+    padding: 0 20px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
   }
 
   @include respond-to('md') {
