@@ -1,0 +1,44 @@
+{
+  "name": "spravedlivo-verstka",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Статическая вёрстка сайта «Центр защиты прав граждан»",
+  "type": "module",
+  "scripts": {
+    "dev": "gulp",
+    "build": "gulp build",
+    "lint": "npm run lint:styles && npm run lint:scripts",
+    "lint:styles": "stylelint \"src/scss/**/*.scss\"",
+    "lint:scripts": "eslint src/js",
+    "format": "prettier --write \"src/**/*.{scss,js,pug}\""
+  },
+  "browserslist": [
+    "> 0.5%",
+    "last 2 versions",
+    "not dead"
+  ],
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "autoprefixer": "10.4.20",
+    "browser-sync": "3.0.3",
+    "del": "8.0.0",
+    "eslint": "9.17.0",
+    "gulp": "5.0.0",
+    "gulp-esbuild": "0.12.0",
+    "gulp-plumber": "1.2.1",
+    "gulp-postcss": "10.0.0",
+    "gulp-pug": "5.0.0",
+    "gulp-sass": "6.0.0",
+    "gulp-sourcemaps": "3.0.0",
+    "gulp-svg-sprite": "2.0.3",
+    "postcss": "8.4.49",
+    "postcss-sort-media-queries": "5.2.0",
+    "prettier": "3.4.2",
+    "sass": "1.83.0",
+    "stylelint": "16.12.0",
+    "stylelint-config-standard-scss": "14.0.0"
+  },
+  "dependencies": {
+    "swiper": "11.1.15"
+  }
+}

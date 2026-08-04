@@ -1,0 +1,29 @@
+-
+  var checkCards = [
+    { title: 'Проверь платежку', text: 'Разберём начисления в вашей квитанции ЖКХ', image: 'img/service-bill.png', href: '/check-bill/' },
+    { title: 'Проверь пенсию', text: 'Проверим, всё ли учтено в вашей пенсии', image: 'img/service-pension.png', href: '/check-pension/' },
+  ];
+  var directionCards = [
+    { title: 'Защита прав бойцов и их семей', text: 'Помощь участникам СВО и их близким', image: 'img/direction-soldiers.png', href: '/svo/' },
+    { title: 'Правовая поддержка людей труда', text: 'Добиваемся выплаты долгов по зарплате', image: 'img/direction-labour.png', href: '/labour/' },
+    { title: 'Взять свой дом под контроль', text: 'Как быть в доме хозяином', image: 'img/direction-house.png', href: '/house/' },
+  ];
+
+section.services
+  .container
+    ul.services__check
+      each card in checkCards
+        li.services__check-item
+          a.check-card(href=card.href)
+            .check-card__body
+              h2.check-card__title= card.title
+              p.check-card__text= card.text
+            img.check-card__image(src=card.image alt="" width="160" height="120" loading="lazy")
+    ul.services__directions
+      each card in directionCards
+        li.services__directions-item
+          a.direction-card(href=card.href)
+            .direction-card__body
+              h2.direction-card__title= card.title
+              p.direction-card__text= card.text
+            img.direction-card__image(src=card.image alt="" width="120" height="120" loading="lazy")

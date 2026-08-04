@@ -1,0 +1,30 @@
+-
+  var victories = [
+    { tag: 'ЖКХ', date: '12 марта 2026', region: 'Центр в Саратове', title: 'Более 20 000 рублей вернули семье из Саратова: перерасчёт за ошибку в квитанции', image: 'img/victory-1.jpg', href: '/victories/1/' },
+    { tag: 'Труд', date: '5 марта 2026', region: 'Центр в Мордовии', title: 'Вернули зарплату: сотрудникам предприятия выплатили 800 тысяч рублей долга', image: 'img/victory-2.jpg', href: '/victories/2/' },
+    { tag: 'Пенсии', date: '28 февраля 2026', region: 'Центр в Перми', title: 'Пенсионерка добилась перерасчёта пенсии за советский стаж', image: 'img/victory-3.jpg', href: '/victories/3/' },
+    { tag: 'ЖКХ', date: '20 февраля 2026', region: 'Центр в Казани', title: 'Жильцы добились ремонта кровли за счёт управляющей компании', image: 'img/victory-4.jpg', href: '/victories/4/' },
+  ];
+
+section.victories
+  .container
+    .section-head
+      h2.section-head__title Победы наших центров
+      .section-head__nav
+        button.slider-button.slider-button--prev(type="button" aria-label="Назад" data-victories-prev)
+        button.slider-button.slider-button--next(type="button" aria-label="Вперёд" data-victories-next)
+    .swiper.victories__slider(data-victories-slider)
+      .swiper-wrapper
+        each item in victories
+          .swiper-slide
+            article.victory-card
+              a.victory-card__link(href=item.href)
+                .victory-card__media
+                  img.victory-card__image(src=item.image alt="" width="320" height="180" loading="lazy")
+                  span.victory-card__tag= item.tag
+                .victory-card__body
+                  h3.victory-card__title= item.title
+                  .victory-card__meta
+                    time.victory-card__date= item.date
+                    span.victory-card__region= item.region
+    a.button.button--outline.victories__all(href="/victories/") Все победы

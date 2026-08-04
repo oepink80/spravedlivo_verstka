@@ -1,0 +1,37 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.projects {
+  &__title {
+    margin-bottom: 24px;
+  }
+
+  &__list {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    @include respond-to('sm') {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px;
+  border-radius: $radius-md;
+  background-color: $color-bg-soft;
+  gap: 16px;
+
+  &__label {
+    color: $color-text-muted;
+    font-size: 14px;
+  }
+
+  &__logo {
+    margin-top: auto;
+  }
+}

@@ -1,0 +1,21 @@
+@use 'sass:map';
+@use 'variables' as *;
+
+@mixin respond-to($breakpoint) {
+  $value: map.get($breakpoints, $breakpoint);
+
+  @if not $value {
+    @error 'Неизвестный брейкпоинт: #{$breakpoint}';
+  }
+
+  @media (max-width: #{$value - 0.02px}) {
+    @content;
+  }
+}
+
+@mixin line-clamp($lines) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+}

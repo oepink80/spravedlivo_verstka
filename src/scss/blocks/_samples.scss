@@ -1,0 +1,57 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.samples {
+  background-color: $color-bg-grey;
+
+  &__title {
+    margin-bottom: 12px;
+  }
+
+  &__lead {
+    margin-bottom: 28px;
+    color: $color-text-muted;
+  }
+
+  &__list {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    @include respond-to('md') {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include respond-to('sm') {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__group {
+    padding: 20px;
+    border-radius: $radius-md;
+    background-color: $color-white;
+  }
+
+  &__group-title {
+    margin-bottom: 12px;
+    color: $color-red;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  &__links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__link {
+    color: $color-text-muted;
+    font-size: 14px;
+
+    &:hover {
+      color: $color-red;
+    }
+  }
+}

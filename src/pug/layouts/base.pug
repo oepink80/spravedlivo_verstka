@@ -1,0 +1,16 @@
+block vars
+doctype html
+html(lang="ru")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title= title
+    if description
+      meta(name="description" content=description)
+    link(rel="stylesheet" href="css/main.css")
+  body
+    include ../blocks/header.pug
+    main.main
+      block content
+    include ../blocks/footer.pug
+    script(src="js/main.js")

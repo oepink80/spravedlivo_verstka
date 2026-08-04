@@ -1,0 +1,114 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.topbar {
+  border-bottom: 1px solid $color-border;
+  font-size: 13px;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 40px;
+    gap: 16px;
+  }
+
+  &__nav {
+    display: flex;
+    gap: 20px;
+  }
+
+  &__aside {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  &__link:hover,
+  &__phone:hover,
+  &__mail:hover {
+    color: $color-red;
+  }
+
+  &__phone {
+    font-weight: 600;
+  }
+
+  @include respond-to('md') {
+    display: none;
+  }
+}
+
+.header {
+  border-bottom: 1px solid $color-border;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 72px;
+    gap: 24px;
+  }
+
+  &__list {
+    display: flex;
+    gap: 28px;
+
+    @include respond-to('md') {
+      display: none;
+    }
+  }
+
+  &__link {
+    font-weight: 500;
+
+    &:hover {
+      color: $color-red;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__search {
+    width: 24px;
+    height: 24px;
+    background: url('../img/icon-search.svg') no-repeat center / contain;
+  }
+
+  &__burger {
+    display: none;
+    width: 24px;
+    height: 24px;
+
+    @include respond-to('md') {
+      display: block;
+    }
+
+    &-line,
+    &-line::before,
+    &-line::after {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background-color: $color-text;
+    }
+
+    &-line::before,
+    &-line::after {
+      position: relative;
+      content: '';
+    }
+
+    &-line::before {
+      top: -8px;
+    }
+
+    &-line::after {
+      top: 6px;
+    }
+  }
+}

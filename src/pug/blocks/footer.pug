@@ -1,0 +1,22 @@
+-
+  var socials = [
+    { title: 'ВКонтакте', href: 'https://vk.com', icon: 'img/social-vk.svg' },
+    { title: 'Одноклассники', href: 'https://ok.ru', icon: 'img/social-ok.svg' },
+    { title: 'Telegram', href: 'https://t.me', icon: 'img/social-tg.svg' },
+    { title: 'YouTube', href: 'https://youtube.com', icon: 'img/social-yt.svg' },
+    { title: 'Rutube', href: 'https://rutube.ru', icon: 'img/social-rt.svg' },
+  ];
+
+footer.footer
+  .container.footer__inner
+    a.footer__logo(href="/" aria-label="Центр защиты прав граждан")
+      img(src="img/logo.svg" alt="Центр защиты прав граждан" width="160" height="42")
+    .footer__info
+      a.footer__link(href="/privacy/") Обработка персональных данных
+      a.footer__link(href="/contacts/") Контакты и адреса центров
+    ul.footer__socials
+      each social in socials
+        li.footer__socials-item
+          a.footer__social(href=social.href title=social.title target="_blank" rel="noopener")
+            img(src=social.icon alt=social.title width="24" height="24" loading="lazy")
+    a.footer__phone(href="tel:88007225577") 8 (800) 722-55-77

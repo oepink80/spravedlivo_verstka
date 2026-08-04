@@ -1,0 +1,78 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.victories {
+  &__slider {
+    margin-bottom: 24px;
+  }
+
+  &__all {
+    display: none;
+
+    @include respond-to('sm') {
+      display: inline-flex;
+      width: 100%;
+    }
+  }
+}
+
+.victory-card {
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background-color: $color-white;
+
+  &__link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  &__media {
+    position: relative;
+  }
+
+  &__image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+
+  &__tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: $color-red;
+    color: $color-white;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 16px;
+    gap: 12px;
+  }
+
+  &__title {
+    @include line-clamp(4);
+
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  &__meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+    color: $color-text-muted;
+    font-size: 12px;
+    gap: 8px;
+  }
+}

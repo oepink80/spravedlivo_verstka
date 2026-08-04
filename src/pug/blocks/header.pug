@@ -1,0 +1,40 @@
+-
+  var topLinks = [
+    { text: 'Главная', href: '/' },
+    { text: 'О нас', href: '/about/' },
+    { text: 'Кураторы', href: '/curators/' },
+    { text: 'Контакты', href: '/contacts/' },
+  ];
+  var mainNav = [
+    { text: 'Восстановление программ', href: '/programs/' },
+    { text: 'Наши Центры', href: '/centers/' },
+    { text: 'Инструкции', href: '/instructions/' },
+    { text: 'Проекты', href: '/projects/' },
+    { text: 'Образцы заявлений', href: '/samples/' },
+  ];
+
+.topbar
+  .container.topbar__inner
+    nav.topbar__nav(aria-label="Служебное меню")
+      each link in topLinks
+        a.topbar__link(href=link.href)= link.text
+    .topbar__aside
+      button.topbar__city(type="button")
+        span.topbar__city-icon
+        | Москва
+      a.topbar__phone(href="tel:88007225577") 8 (800) 722-55-77
+      a.topbar__mail(href="mailto:info@spravedlivo.center") info@spravedlivo.center
+
+header.header
+  .container.header__inner
+    a.header__logo(href="/" aria-label="Центр защиты прав граждан")
+      img(src="img/logo.svg" alt="Центр защиты прав граждан" width="180" height="48")
+    nav.header__nav(aria-label="Основное меню")
+      ul.header__list
+        each link in mainNav
+          li.header__item
+            a.header__link(href=link.href)= link.text
+    .header__actions
+      button.header__search(type="button" aria-label="Поиск")
+      button.header__burger(type="button" aria-label="Меню" aria-expanded="false")
+        span.header__burger-line

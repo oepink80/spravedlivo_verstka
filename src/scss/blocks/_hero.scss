@@ -1,0 +1,51 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.hero {
+  &__inner {
+    display: grid;
+    align-items: center;
+    padding: 40px;
+    border-radius: $radius-lg;
+    background: linear-gradient(90deg, $color-red-dark 0%, $color-red 100%);
+    color: $color-white;
+    gap: 24px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+
+    @include respond-to('md') {
+      padding: 24px;
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__title {
+    margin-bottom: 16px;
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.15;
+
+    @include respond-to('md') {
+      font-size: 32px;
+    }
+
+    @include respond-to('sm') {
+      font-size: 26px;
+    }
+  }
+
+  &__text {
+    max-width: 520px;
+    margin-bottom: 28px;
+    font-size: 17px;
+    opacity: 0.9;
+  }
+
+  &__media {
+    justify-self: end;
+  }
+
+  &__image {
+    width: 100%;
+    max-width: 480px;
+  }
+}

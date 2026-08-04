@@ -1,0 +1,53 @@
+@use '../base/variables' as *;
+
+.instructions {
+  background-color: $color-bg-grey;
+
+  &__slider {
+    padding-bottom: 36px;
+  }
+
+  &__pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+
+    .swiper-pagination-bullet {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: $color-border;
+      opacity: 1;
+      cursor: pointer;
+    }
+
+    .swiper-pagination-bullet-active {
+      background-color: $color-red;
+    }
+  }
+}
+
+.instruction-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px;
+  border-radius: $radius-md;
+  background-color: $color-white;
+  gap: 12px;
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 8px 24px rgb(0 0 0 / 8%);
+  }
+
+  &__title {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  &__text {
+    color: $color-text-muted;
+    font-size: 14px;
+  }
+}

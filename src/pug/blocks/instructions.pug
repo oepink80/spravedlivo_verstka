@@ -1,0 +1,26 @@
+-
+  var instructions = [
+    { title: 'ЖКХ', text: 'Как платить за квартиру меньше', icon: 'img/icon-jkh.svg', href: '/instructions/jkh/' },
+    { title: 'Доступное жильё', text: 'Как встать в очередь на жильё', icon: 'img/icon-housing.svg', href: '/instructions/housing/' },
+    { title: 'Трудовое право', text: 'Как защитить свои права на работе', icon: 'img/icon-labour.svg', href: '/instructions/labour/' },
+    { title: 'Пенсионерам', text: 'Какие льготы положены пенсионерам', icon: 'img/icon-pension.svg', href: '/instructions/pension/' },
+    { title: 'Участникам СВО', text: 'Выплаты и льготы бойцам и их семьям', icon: 'img/icon-svo.svg', href: '/instructions/svo/' },
+    { title: 'Здравоохранение', text: 'Как получить помощь по полису ОМС', icon: 'img/icon-health.svg', href: '/instructions/health/' },
+  ];
+
+section.instructions
+  .container
+    .section-head
+      h2.section-head__title Инструкции от Центра защиты прав граждан
+      .section-head__nav
+        button.slider-button.slider-button--prev(type="button" aria-label="Назад" data-instructions-prev)
+        button.slider-button.slider-button--next(type="button" aria-label="Вперёд" data-instructions-next)
+    .swiper.instructions__slider(data-instructions-slider)
+      .swiper-wrapper
+        each item in instructions
+          .swiper-slide
+            a.instruction-card(href=item.href)
+              img.instruction-card__icon(src=item.icon alt="" width="48" height="48" loading="lazy")
+              h3.instruction-card__title= item.title
+              p.instruction-card__text= item.text
+      .swiper-pagination.instructions__pagination(data-instructions-pagination)

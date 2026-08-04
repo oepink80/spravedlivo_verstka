@@ -1,0 +1,50 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.quote {
+  background-color: $color-dark;
+  color: $color-white;
+
+  &__inner {
+    display: grid;
+    align-items: center;
+    gap: 32px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+
+    @include respond-to('md') {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__text {
+    margin-bottom: 24px;
+    font-size: 20px;
+    line-height: 1.5;
+
+    @include respond-to('sm') {
+      font-size: 16px;
+    }
+  }
+
+  &__author {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__name {
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  &__position {
+    max-width: 420px;
+    font-size: 13px;
+    opacity: 0.7;
+  }
+
+  &__media {
+    justify-self: end;
+  }
+}

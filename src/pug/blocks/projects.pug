@@ -1,0 +1,16 @@
+-
+  var projects = [
+    { title: 'Радио', logo: 'img/project-radio.png', href: 'https://radio.spravedlivo.center' },
+    { title: 'Газета', logo: 'img/project-newspaper.png', href: '/gazeta/' },
+    { title: 'YouTube-канал', logo: 'img/project-youtube.png', href: 'https://youtube.com' },
+  ];
+
+section.projects
+  .container
+    h2.section-head__title.projects__title Наши проекты
+    ul.projects__list
+      each project in projects
+        li.projects__item
+          a.project-card(href=project.href)
+            span.project-card__label= project.title
+            img.project-card__logo(src=project.logo alt=project.title width="200" height="80" loading="lazy")
